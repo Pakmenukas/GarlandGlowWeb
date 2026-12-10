@@ -1,0 +1,67 @@
+name: Deploy Garland Glow to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check out website
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Prepare static site
+        env:
+          PRIVACY_CONTACT_EMAIL: ${{ vars.PRIVACY_CONTACT_EMAIL }}
+        run: |
+          node <<'NODE'
+          const { copyFileSync, mkdirSync, readFileSync, writeFileSync } = require('node:fs');
+
+          const email = process.env.PRIVACY_CONTACT_EMAIL?.trim();
+          if (!email || !/^[a-z0-9._+-]+@[a-z0-9-]+(?:\.[a-z0-9-]+)+$/i.test(email)) {
+            throw new Error('Set the repository variable PRIVACY_CONTACT_EMAIL to the public privacy contact email.');
+          }
+
+          const policy = readFileSync('privacy/index.html', 'utf8');
+          const contactMarker = '<!-- privacy-contact-email -->';
+          if (!policy.includes(contactMarker)) {
+            throw new Error('The privacy policy is missing its email insertion point.');
+          }
+
+          mkdirSync('_site/privacy', { recursive: true });
+          copyFileSync('index.html', '_site/index.html');
+          copyFileSync('styles.css', '_site/styles.css');
+          writeFileSync(
+            '_site/privacy/index.html',
+            policy.replace(contactMarker, ` <a href="mailto:${email}">${email}</a>`),
+          );
+          NODE
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload website
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+      - name: Deploy website
+        id: deployment
+        uses: actions/deploy-pages@v4
