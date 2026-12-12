@@ -46,6 +46,7 @@ jobs:
           }
 
           mkdirSync('_site/garlandglow/privacy', { recursive: true });
+          copyFileSync('app-ads.txt', '_site/app-ads.txt');
           copyFileSync('index.html', '_site/index.html');
           copyFileSync('garlandglow/index.html', '_site/garlandglow/index.html');
           copyFileSync('styles.css', '_site/styles.css');
