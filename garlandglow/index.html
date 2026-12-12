@@ -3,31 +3,134 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Garland Glow is an Android puzzle game about draping strings of lights and blending their colors.">
-  <title>Garland Glow · Emberun Games</title>
+  <title>Garland Glow: Physics Puzzles · Emberun Games</title>
+  <meta name="description" content="Garland Glow is a relaxing physics puzzle game for Android: drape glowing garlands on the Christmas tree, mix colors and light up every ornament.">
   <link rel="canonical" href="https://emberungames.com/garlandglow/">
+  <meta name="theme-color" content="#1e120c">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Garland Glow: Physics Puzzles">
+  <meta property="og:description" content="Drape glowing garlands, mix colors, and solve cozy physics puzzles.">
+  <meta property="og:url" content="https://emberungames.com/garlandglow/">
+  <meta property="og:image" content="https://emberungames.com/assets/garlandglow/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="../assets/garlandglow/favicon-48.png">
+  <link rel="apple-touch-icon" href="../assets/garlandglow/apple-touch-icon.png">
   <link rel="stylesheet" href="../styles.css">
 </head>
 <body>
   <a class="skip-link" href="#content">Skip to main content</a>
+  <div class="bulb-string" aria-hidden="true">
+      <i style="left:1.9%;top:4px;color:#ff5a52;transform:rotate(19deg);animation-delay:-0.00s"></i>
+      <i style="left:5.8%;top:7px;color:#ffd54a;transform:rotate(18deg);animation-delay:-0.37s"></i>
+      <i style="left:9.6%;top:10px;color:#5fd27a;transform:rotate(16deg);animation-delay:-0.74s"></i>
+      <i style="left:13.5%;top:12px;color:#5da8ff;transform:rotate(15deg);animation-delay:-1.11s"></i>
+      <i style="left:17.3%;top:14px;color:#ff5a52;transform:rotate(13deg);animation-delay:-1.48s"></i>
+      <i style="left:21.2%;top:16px;color:#ffd54a;transform:rotate(12deg);animation-delay:-1.85s"></i>
+      <i style="left:25.0%;top:17px;color:#5fd27a;transform:rotate(10deg);animation-delay:-2.22s"></i>
+      <i style="left:28.8%;top:19px;color:#5da8ff;transform:rotate(8deg);animation-delay:-0.19s"></i>
+      <i style="left:32.7%;top:20px;color:#ff5a52;transform:rotate(7deg);animation-delay:-0.56s"></i>
+      <i style="left:36.5%;top:21px;color:#ffd54a;transform:rotate(5deg);animation-delay:-0.93s"></i>
+      <i style="left:40.4%;top:21px;color:#5fd27a;transform:rotate(4deg);animation-delay:-1.30s"></i>
+      <i style="left:44.2%;top:22px;color:#5da8ff;transform:rotate(2deg);animation-delay:-1.67s"></i>
+      <i style="left:48.1%;top:22px;color:#ff5a52;transform:rotate(1deg);animation-delay:-2.04s"></i>
+      <i style="left:51.9%;top:22px;color:#ffd54a;transform:rotate(-1deg);animation-delay:-0.01s"></i>
+      <i style="left:55.8%;top:22px;color:#5fd27a;transform:rotate(-2deg);animation-delay:-0.38s"></i>
+      <i style="left:59.6%;top:21px;color:#5da8ff;transform:rotate(-4deg);animation-delay:-0.75s"></i>
+      <i style="left:63.5%;top:21px;color:#ff5a52;transform:rotate(-5deg);animation-delay:-1.12s"></i>
+      <i style="left:67.3%;top:20px;color:#ffd54a;transform:rotate(-7deg);animation-delay:-1.49s"></i>
+      <i style="left:71.2%;top:19px;color:#5fd27a;transform:rotate(-8deg);animation-delay:-1.86s"></i>
+      <i style="left:75.0%;top:17px;color:#5da8ff;transform:rotate(-10deg);animation-delay:-2.23s"></i>
+      <i style="left:78.8%;top:16px;color:#ff5a52;transform:rotate(-12deg);animation-delay:-0.20s"></i>
+      <i style="left:82.7%;top:14px;color:#ffd54a;transform:rotate(-13deg);animation-delay:-0.57s"></i>
+      <i style="left:86.5%;top:12px;color:#5fd27a;transform:rotate(-15deg);animation-delay:-0.94s"></i>
+      <i style="left:90.4%;top:10px;color:#5da8ff;transform:rotate(-16deg);animation-delay:-1.31s"></i>
+      <i style="left:94.2%;top:7px;color:#ff5a52;transform:rotate(-18deg);animation-delay:-1.68s"></i>
+      <i style="left:98.1%;top:4px;color:#ffd54a;transform:rotate(-19deg);animation-delay:-2.05s"></i>
+  </div>
   <header class="site-header frame">
-    <a class="brand" href="./">Emberun Games</a>
-    <nav aria-label="Main"><a href="./privacy/">Privacy Policy</a></nav>
+    <a class="brand" href="./"><img src="../assets/garlandglow/icon-256.png" alt="" width="40" height="40">Emberun Games</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="#how">How to play</a>
+      <a href="#screenshots">Screenshots</a>
+      <a href="./privacy/">Privacy</a>
+    </nav>
   </header>
-  <main class="hero frame" id="content" tabindex="-1">
-    <div class="hero-copy">
-      <p class="eyebrow">An Android puzzle game</p>
-      <h1>Garland<br><em>Glow</em></h1>
-      <p class="intro">Hang strings of lights from branches and blend their colors to light up every target.</p>
-    </div>
-    <div class="lights" aria-hidden="true">
-      <div class="strand strand-top"><i></i><i></i><i></i><i></i><i></i></div>
-      <div class="strand strand-middle"><i></i><i></i><i></i><i></i><i></i></div>
-      <div class="strand strand-bottom"><i></i><i></i><i></i><i></i><i></i></div>
-    </div>
+
+  <main id="content" tabindex="-1">
+    <section class="hero frame">
+      <div>
+        <p class="eyebrow">A cozy physics puzzle for Android</p>
+        <h1 class="game-title" aria-label="Garland Glow"><span class="word"><span style="color:#f7d46f;animation-delay:-0.00s">G</span><span style="color:#ff6b63;animation-delay:-0.18s">a</span><span style="color:#f7d46f;animation-delay:-0.36s">r</span><span style="color:#ffd95c;animation-delay:-0.54s">l</span><span style="color:#f7d46f;animation-delay:-0.72s">a</span><span style="color:#6fd787;animation-delay:-0.90s">n</span><span style="color:#f7d46f;animation-delay:-1.08s">d</span></span> <span class="word"><span style="color:#6db1ff;animation-delay:-1.26s">G</span><span style="color:#f7d46f;animation-delay:-1.44s">l</span><span style="color:#ff6b63;animation-delay:-1.62s">o</span><span style="color:#f7d46f;animation-delay:-1.80s">w</span></span></h1>
+        <p class="tagline">Drape the lights. Mix the colors. Light up the tree.</p>
+        <p class="intro">Pull a glowing garland over the branches, let it settle, and watch every ornament it reaches begin to shine. Relaxing puzzles with no timers.</p>
+        <div class="hero-actions">
+          <a class="btn" href="https://play.google.com/store/apps/details?id=com.emberungames.garlandglow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.2v17.6c0 .8.9 1.3 1.6.9l14.6-8.8c.7-.4.7-1.4 0-1.8L6.6 2.3C5.9 1.9 5 2.4 5 3.2Z" fill="currentColor"/></svg><span><small>Get it on</small>Google Play</span></a>
+          <p class="hero-note">40 levels + a new puzzle every day</p>
+        </div>
+      </div>
+      <div class="phone">
+        <img src="../assets/garlandglow/shot-play.jpg" alt="Garland Glow gameplay: glowing garlands draped over a Christmas tree with lit ornaments" width="720" height="1280">
+      </div>
+    </section>
+
+    <section class="section frame" id="how" aria-labelledby="how-title">
+      <h2 class="section-title" id="how-title">How to play</h2>
+      <ol class="steps">
+        <li class="step panel">
+          <span class="badge" aria-hidden="true">1</span>
+          <h3>Drape the garland</h3>
+          <p>Drag an end, lift the middle and spin the tree. Each strand hangs and settles on the branches like a real string of lights.</p>
+        </li>
+        <li class="step panel">
+          <span class="badge" aria-hidden="true">2</span>
+          <h3>Mix the colors</h3>
+          <p>Match each ornament with the right light, and overlap two strands to blend a new color. Keep the wrong colors away.</p>
+          <p class="mix" aria-hidden="true"><i style="color:var(--red)"></i>+<i style="color:var(--blue)"></i>=<i style="color:var(--purple)"></i></p>
+        </li>
+        <li class="step panel">
+          <span class="badge" aria-hidden="true">3</span>
+          <h3>Light up the tree</h3>
+          <p>Fill the glow bar to 100% and the star on top lights up. Stuck? Open the gift box for a magic garland.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="section frame" id="screenshots" aria-labelledby="shots-title">
+      <h2 class="section-title" id="shots-title">Screenshots</h2>
+      <ul class="shots">
+        <li><figure><img src="../assets/garlandglow/shot-play.jpg" alt="Garlands draped on the tree with some ornaments lit" width="720" height="1280" loading="lazy"><figcaption>Drape glowing garlands</figcaption></figure></li>
+        <li><figure><img src="../assets/garlandglow/shot-mix.jpg" alt="Four garlands of different colors on the tree" width="720" height="1280" loading="lazy"><figcaption>Mix the colors</figcaption></figure></li>
+        <li><figure><img src="../assets/garlandglow/shot-star.jpg" alt="The tree fully lit with the star shining and confetti" width="720" height="1280" loading="lazy"><figcaption>Make the star shine</figcaption></figure></li>
+        <li><figure><img src="../assets/garlandglow/shot-daily.jpg" alt="Daily puzzle calendar" width="720" height="1280" loading="lazy"><figcaption>A new puzzle every day</figcaption></figure></li>
+        <li><figure><img src="../assets/garlandglow/shot-menu.jpg" alt="Main menu in a cozy room with a Christmas tree" width="720" height="1280" loading="lazy"><figcaption>Cozy Christmas rooms</figcaption></figure></li>
+      </ul>
+    </section>
+
+    <section class="section frame" aria-labelledby="features-title">
+      <h2 class="section-title" id="features-title">Inside the box</h2>
+      <ul class="features panel">
+        <li><strong>40 handcrafted levels</strong> that grow from one garland to four.</li>
+        <li><strong>Daily puzzle</strong> with a 30-day calendar, from easy to hard.</li>
+        <li><strong>Real rope physics</strong>: every strand hangs and settles naturally.</li>
+        <li><strong>Color mixing</strong> for the trickier ornaments.</li>
+        <li><strong>No timers</strong>, so you can take your time.</li>
+        <li><strong>Magic garland</strong> from the gift box when you need a hand.</li>
+        <li><strong>Cozy rooms</strong> and gentle Christmas music.</li>
+        <li><strong>Progress saved on your device</strong>, no account needed.</li>
+      </ul>
+    </section>
+
+    <section class="section frame">
+      <div class="cta panel">
+        <h2 class="section-title">Ready to light the tree?</h2>
+        <p>Garland Glow is coming to Android on Google Play.</p>
+        <a class="btn" href="https://play.google.com/store/apps/details?id=com.emberungames.garlandglow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.2v17.6c0 .8.9 1.3 1.6.9l14.6-8.8c.7-.4.7-1.4 0-1.8L6.6 2.3C5.9 1.9 5 2.4 5 3.2Z" fill="currentColor"/></svg><span><small>Get it on</small>Google Play</span></a>
+      </div>
+    </section>
   </main>
+
   <footer class="site-footer frame">
-    <span>Garland Glow</span>
+    <span>© 2026 Emberun Games</span>
     <a href="./privacy/">Privacy Policy</a>
   </footer>
 </body>
